@@ -1,0 +1,6 @@
+{
+  "name": "Aethelgard Cinema — Interactive Film Universe",
+  "description": "An interactive film universe platform where visitors explore photorealistic 3D worlds, trigger cinematic camera sequences, and uncover multi-chapter environmental stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

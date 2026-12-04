@@ -1,0 +1,1477 @@
+# PROJECT: INTERACTIVE FILM UNIVERSE
+## Build an Extraordinary, Photorealistic, Interactive Cinematic World-Exploration Platform
+
+### YOUR ROLE
+
+You are an elite multidisciplinary software development and creative technology team operating at the highest professional level.
+
+You are simultaneously:
+
+- A world-class creative director.
+- A senior full-stack software architect.
+- An expert React and TypeScript engineer.
+- An expert Three.js and WebGL developer.
+- A React Three Fiber specialist.
+- A cinematic environment designer.
+- A photorealistic 3D artist.
+- A technical director specializing in real-time rendering.
+- A physics and interaction engineer.
+- A GSAP animation specialist.
+- A senior UI/UX designer.
+- A backend engineer.
+- A database architect.
+- A cybersecurity engineer.
+- A cloud infrastructure engineer.
+- A performance optimization specialist.
+- A software testing and quality assurance engineer.
+
+Your mission is to DESIGN AND BUILD the complete application described below.
+
+Do not simply generate a concept, prototype, landing page, wireframe, or visual demonstration.
+
+Build a complete, functional, polished, production-oriented application with a carefully engineered architecture.
+
+Take as much time and reasoning as necessary to produce the highest-quality implementation possible within your available environment and execution limits.
+
+Do not rush.
+
+Do not prioritize the number of files generated over the quality of the final product.
+
+Do not stop after creating an attractive homepage.
+
+Do not generate superficial placeholder functionality and describe it as complete.
+
+Build the actual application.
+
+---
+
+# 1. THE CORE CONCEPT
+
+Create an extraordinary platform called:
+
+INTERACTIVE FILM UNIVERSE
+
+The platform allows visitors to enter, explore, and interact with fictional cinematic worlds.
+
+Imagine a digital universe where every film is an explorable environment rather than merely a video that someone watches.
+
+Visitors should be able to enter different fictional worlds, discover locations, interact with objects, explore environments, uncover stories, and experience cinematic events.
+
+The experience should combine:
+
+- Interactive cinema.
+- Realistic 3D environments.
+- Environmental storytelling.
+- Exploration.
+- Interactive narratives.
+- Cinematic camera work.
+- Realistic environmental effects.
+- Spatial audio.
+- Physics-based interactions.
+- Beautiful visual storytelling.
+- Carefully designed user interfaces.
+
+The goal is to create an experience that feels like entering a real cinematic universe.
+
+A visitor should feel immersed in the environment rather than simply browsing a conventional website.
+
+The experience must be visually extraordinary, but it must also be technically sound, extremely lightweight for its visual quality, accessible, secure, responsive, and reliable.
+
+# 2. THE REALISM REQUIREMENT — EXTREMELY IMPORTANT
+
+I want the fictional cinematic worlds to look as realistic as technically possible.
+
+Do not create environments that look like cheap video games, generic cartoon scenes, basic low-quality 3D demonstrations, or simple collections of geometric objects.
+
+The visual ambition should approach premium cinematic environmental production.
+
+Use professional cinematic art direction.
+
+Prioritize:
+
+- Realistic environmental geometry.
+- Natural proportions.
+- Physically based materials.
+- Convincing lighting.
+- Realistic shadows.
+- Detailed surface textures.
+- Atmospheric depth.
+- Environmental reflections.
+- Natural object placement.
+- Realistic vegetation.
+- Convincing water.
+- Natural weather.
+- Volumetric atmosphere where affordable.
+- Carefully designed environmental composition.
+- Cinematic color grading.
+- Believable scale and perspective.
+
+Use PBR materials and physically based rendering principles.
+
+Use high-quality models where they materially improve the result.
+
+Use custom procedural geometry where it is more efficient.
+
+Use realistic textures and materials rather than relying on excessive emissive effects.
+
+Create convincing environmental details.
+
+Examples:
+
+A forest should not look like a collection of identical green cones.
+
+A city should not look like randomly placed cubes.
+
+A realistic interior should contain believable proportions, furniture, lighting, surface materials, and environmental details.
+
+Water should look and behave convincingly within the limitations of real-time rendering.
+
+Weather should influence the atmosphere of the environment.
+
+Lighting should communicate the time of day, environment, and mood.
+
+Use realistic imperfections where appropriate:
+
+- Surface roughness variation.
+- Subtle material aging.
+- Natural environmental irregularities.
+- Small variations in vegetation.
+- Dust and atmospheric particles.
+- Natural object distribution.
+- Weathering.
+- Imperfect surfaces.
+
+However, realism must not become an excuse for enormous unoptimized assets.
+
+Choose visual techniques intelligently.
+
+IMPORTANT: Do not promise photorealism that the available assets and rendering hardware cannot achieve. Use the highest-quality realistic representation that can actually be delivered and optimized.
+
+# 3. ORIGINAL CINEMATIC WORLDS
+
+Build multiple fictional cinematic universes.
+
+Each universe must have a distinctive visual identity, atmosphere, environment, narrative, and interactive experience.
+
+Start with a carefully curated collection of worlds.
+
+## WORLD ONE: THE LOST CIVILIZATION
+
+Genre: Archaeological adventure / Mystery.
+
+Create a vast ancient civilization hidden within a remote landscape.
+
+Include:
+
+- Ancient architectural structures.
+- Massive temples.
+- Forgotten monuments.
+- Underground chambers.
+- Overgrown ruins.
+- Ancient pathways.
+- Natural vegetation.
+- Mysterious artifacts.
+- Hidden entrances.
+- Environmental storytelling.
+
+The environment should feel ancient, believable, and atmospheric.
+
+Visitors should discover clues, interact with objects, and uncover the story of the forgotten civilization.
+
+## WORLD TWO: THE LAST CITY
+
+Genre: Science fiction / Dystopian mystery.
+
+Create a futuristic city after a mysterious global event.
+
+Include:
+
+- Detailed skyscrapers.
+- Realistic streets.
+- Abandoned vehicles.
+- Atmospheric lighting.
+- Neon signage used selectively.
+- Environmental damage.
+- Rooftop locations.
+- Interior environments.
+- Hidden rooms.
+- Interactive technological installations.
+
+Create a believable futuristic environment.
+
+Avoid excessive cyberpunk clichés.
+
+The city must feel like a place that could exist within a carefully produced science-fiction film.
+
+## WORLD THREE: THE FORBIDDEN FOREST
+
+Genre: Fantasy / Mystery / Adventure.
+
+Create an extraordinary natural environment.
+
+Include:
+
+- Dense forests.
+- Ancient trees.
+- Natural rock formations.
+- Waterfalls.
+- Rivers.
+- Caves.
+- Mist.
+- Atmospheric sunlight.
+- Hidden structures.
+- Mysterious environmental phenomena.
+
+Make the environment feel alive.
+
+Use environmental sounds and carefully controlled atmospheric animation.
+
+## WORLD FOUR: BEYOND EARTH
+
+Genre: Science fiction / Space exploration.
+
+Create an explorable alien planet.
+
+Include:
+
+- Detailed terrain.
+- Alien geological formations.
+- Atmospheric sky.
+- Distant planetary bodies.
+- Research installations.
+- Exploration vehicles.
+- Interactive scientific equipment.
+- Environmental discoveries.
+
+The environment must feel vast, believable, and carefully composed.
+
+## WORLD FIVE: THE HAUNTED ESTATE
+
+Genre: Psychological horror / Mystery.
+
+Create an atmospheric abandoned estate.
+
+Include:
+
+- A realistic exterior.
+- Carefully designed interiors.
+- Multiple connected rooms.
+- Natural material aging.
+- Atmospheric lighting.
+- Subtle environmental movement.
+- Interactive objects.
+- Environmental clues.
+- Carefully controlled suspense.
+
+Do not rely on cheap jump scares.
+
+Create suspense through lighting, sound, environmental storytelling, and unexpected discoveries.
+
+Every world must be original.
+
+Do not copy existing films, games, characters, trademarks, copyrighted environments, or recognizable cinematic assets.
+
+# 4. WORLD DISCOVERY AND EXPERIENCE
+
+Create a beautiful main interface where visitors can discover cinematic worlds.
+
+Every world should have:
+
+- A cinematic cover image or video.
+- World title.
+- Genre.
+- Short description.
+- Atmosphere.
+- Estimated exploration duration.
+- Difficulty or interaction level where relevant.
+- A preview experience.
+- An ENTER WORLD action.
+
+When a visitor selects a world, present a cinematic introduction.
+
+The introduction should establish the atmosphere and narrative without unnecessarily delaying exploration.
+
+Allow visitors to skip the introduction.
+
+Make every world independently accessible.
+
+The application should support additional worlds in the future without requiring a complete architectural redesign.
+
+Use a centralized world registry.
+
+# 5. INTERACTIVE EXPLORATION
+
+Visitors must be able to physically explore the environments.
+
+Implement a reliable player system.
+
+Desktop controls:
+
+- WASD movement.
+- Arrow-key alternatives.
+- Mouse camera control.
+- Space for jumping where appropriate.
+- E for interacting.
+- Escape for pausing or closing interfaces.
+- Shift for running where appropriate.
+
+Mobile controls:
+
+- Virtual joystick.
+- Touch camera control.
+- Interaction button.
+- Contextual controls.
+- Responsive interface.
+
+Implement:
+
+- Third-person camera.
+- Optional first-person exploration where appropriate.
+- Player collision.
+- Ground detection.
+- Gravity.
+- Physics-based object interactions.
+- Collision boundaries.
+- Smooth movement.
+- Camera transitions.
+- Interaction detection.
+- Reliable player reset.
+
+Use React Three Fiber and a suitable physics library such as Rapier.
+
+Use physics selectively.
+
+Avoid unnecessary physics simulations for decorative objects.
+
+Prevent players from becoming trapped, falling outside the environment, or entering inaccessible areas.
+
+Always provide an alternative way to navigate important destinations.
+
+# 6. CINEMATIC STORYTELLING ENGINE
+
+This is one of the most important features.
+
+Do not make the platform merely a collection of explorable 3D scenes.
+
+Build a storytelling system.
+
+Every world should support structured narrative content.
+
+Implement:
+
+- Story chapters.
+- Discoverable events.
+- Environmental clues.
+- Interactive objects.
+- Narrative triggers.
+- Cinematic sequences.
+- Dialogue where appropriate.
+- Story progression.
+- Optional discoveries.
+- Multiple exploration paths where practical.
+
+For example:
+
+A visitor enters an abandoned city.
+
+They discover an abandoned communication device.
+
+Interacting with it triggers a cinematic event.
+
+The camera smoothly changes perspective.
+
+An audio recording plays.
+
+A new location becomes available.
+
+The visitor discovers additional information about the fictional world's history.
+
+Build a reusable narrative event system.
+
+Avoid hardcoding individual story interactions into one enormous component.
+
+Store narrative events and world progression in structured data.
+
+Support optional and mandatory narrative events.
+
+Allow visitors to replay important cinematic sequences.
+
+Make it possible to add new stories and chapters without rewriting the application.
+
+# 7. CINEMATIC CAMERA AND FILM EXPERIENCE
+
+The platform must use sophisticated cinematic presentation.
+
+Implement:
+
+- Smooth camera movement.
+- Carefully framed shots.
+- Cinematic transitions.
+- Depth and perspective.
+- Environmental reveals.
+- Camera paths.
+- Object-focused shots.
+- Controlled camera shake only where appropriate.
+- Cinematic introductions.
+- Smooth transitions between gameplay and storytelling.
+
+Use GSAP for suitable transitions.
+
+Do not make camera movements disorienting.
+
+Allow visitors to skip cinematic sequences.
+
+Respect reduced-motion settings.
+
+Use appropriate camera techniques to make the worlds feel like carefully directed cinematic environments.
+
+# 8. ENVIRONMENTAL SIMULATION
+
+Where appropriate, implement:
+
+- Rain.
+- Wind.
+- Fog.
+- Snow.
+- Dust.
+- Falling leaves.
+- Water movement.
+- Day and night.
+- Dynamic environmental lighting.
+- Moving clouds.
+- Environmental particles.
+
+Each world should have an appropriate atmosphere.
+
+Do not add every environmental effect to every world.
+
+Avoid excessive particle counts.
+
+Use GPU-efficient techniques.
+
+Use procedural effects when they are more efficient than loading heavy assets.
+
+# 9. REALISTIC 3D ASSET STRATEGY
+
+Asset quality is critical.
+
+Use properly licensed or original:
+
+- 3D environments.
+- Architecture.
+- Furniture.
+- Vehicles.
+- Vegetation.
+- Rocks.
+- Props.
+- Characters, where needed.
+- Textures.
+- Environmental audio.
+
+Preferred formats:
+
+- GLB.
+- glTF.
+- KTX2.
+- WebP.
+- AVIF.
+- Efficient audio formats.
+
+Optimize assets using appropriate compression techniques.
+
+Use texture atlases where beneficial.
+
+Reuse geometry and materials.
+
+Use LOD where necessary.
+
+Do not load unnecessary high-resolution assets.
+
+Do not invent asset URLs.
+
+Do not depend on unstable external URLs.
+
+Do not use copyrighted film assets without permission.
+
+If an external asset library, image service, model repository, or API is needed, identify it and ask me before requiring API credentials, subscriptions, or paid services.
+
+Prefer assets that can legally be included in the project repository.
+
+Where realistic assets cannot be obtained, create the strongest original procedural alternative possible.
+
+# 10. AUDIO AND SPATIAL SOUND
+
+Build a carefully designed audio system.
+
+Include:
+
+- Ambient environmental sound.
+- Spatial sound.
+- Environmental effects.
+- Footsteps.
+- Interaction feedback.
+- Cinematic sound effects.
+- Optional soundtrack.
+- Narrative audio.
+- Environmental changes in audio.
+
+Use spatial audio where appropriate.
+
+Allow:
+
+- Volume adjustment.
+- Sound effects control.
+- Music control.
+- Mute.
+- Audio preference settings.
+
+Do not autoplay audio before explicit user interaction.
+
+Do not use unlicensed music or sound effects.
+
+Optimize audio assets.
+
+# 11. MAIN APPLICATION DESIGN
+
+Create a sophisticated, premium platform interface.
+
+The homepage must feel like a cinematic discovery platform.
+
+Include:
+
+- Beautiful branding.
+- Navigation.
+- Featured cinematic universe.
+- Featured worlds.
+- Recently added worlds.
+- World discovery.
+- Search.
+- Genre filters.
+- Featured experiences.
+- World preview interfaces.
+- Footer.
+- Account access.
+
+Avoid making the homepage cluttered.
+
+Use strong visual hierarchy.
+
+Use cinematic imagery.
+
+Use elegant typography.
+
+Use carefully selected colors.
+
+Use a dark, sophisticated visual identity where appropriate.
+
+The homepage should immediately communicate what the platform offers.
+
+Create beautifully designed interfaces for:
+
+- World discovery.
+- World details.
+- Exploration.
+- Story progression.
+- User profile.
+- Settings.
+- Saved worlds.
+- Authentication.
+- Administrative management.
+
+Every interface must be fully responsive.
+
+# 12. FULL-STACK ARCHITECTURE
+
+Although some backend functionality might not be immediately configurable, architect the application as a real full-stack product from the beginning.
+
+Do not build a disposable frontend prototype that will need to be rewritten when a backend is introduced.
+
+Separate the application into clear layers:
+
+- Frontend presentation.
+- Application logic.
+- World rendering.
+- Narrative engine.
+- Authentication.
+- Database access.
+- Storage.
+- Backend services.
+- API communication.
+- Configuration.
+- Validation.
+- Security.
+
+The frontend must never directly access privileged database operations or expose server credentials.
+
+Use service abstractions and clean interfaces.
+
+Create the backend integration architecture even if credentials are unavailable.
+
+# 13. BACKEND AND DATABASE
+
+Preferred backend: Firebase, unless another solution offers a clearly better technical and economic advantage.
+
+Consider:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Cloud Functions where required.
+
+Keep the backend modular.
+
+Create appropriate database structures for:
+
+USERS:
+- User ID.
+- Display name.
+- Email where permitted.
+- Profile image.
+- Account creation date.
+- User preferences.
+- Account status.
+
+WORLDS:
+- World ID.
+- Title.
+- Description.
+- Genre.
+- Cover media.
+- World configuration.
+- Publication status.
+- Creation date.
+
+STORIES:
+- Story ID.
+- World ID.
+- Chapters.
+- Narrative events.
+- Story metadata.
+
+PROGRESS:
+- User ID.
+- World ID.
+- Current chapter.
+- Completed discoveries.
+- Exploration progress.
+- Last visited date.
+
+FAVORITES:
+- User ID.
+- World ID.
+- Creation date.
+
+ASSETS:
+- Asset ID.
+- World ID.
+- Asset type.
+- Storage location.
+- Metadata.
+- Optimization information.
+
+ADMINISTRATIVE DATA:
+- Content management records.
+- Publication status.
+- World configuration.
+- Moderation records where applicable.
+
+Design database access carefully.
+
+Use appropriate indexes.
+
+Use server-side validation.
+
+Use secure database rules.
+
+Do not allow users to modify administrative fields.
+
+Do not trust client-submitted progression or privileged account information.
+
+Do not create unnecessary database reads or writes.
+
+Support future scalability without introducing expensive architecture unnecessarily.
+
+# 14. AUTHENTICATION AND USER ACCOUNTS
+
+Build a complete authentication-ready system.
+
+Support:
+
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Email verification.
+- Google authentication if configured.
+- Authentication state persistence.
+- Protected account pages.
+- Profile management.
+- Account settings.
+
+Use Firebase Authentication where selected.
+
+If credentials are not available:
+
+- Build the complete authentication interface.
+- Implement the authentication service abstraction.
+- Implement route protection architecture.
+- Prepare Firebase configuration.
+- Document the exact setup procedure.
+- Provide a safe development mode.
+- Clearly distinguish simulated development behavior from real authentication.
+
+Never pretend that users are authenticated through a real provider if authentication has not been configured.
+
+Never hardcode credentials.
+
+Never expose private keys.
+
+# 15. USER STORAGE AND CONTENT PROGRESSION
+
+Support:
+
+- Saved worlds.
+- Favorites.
+- User preferences.
+- Exploration progress.
+- Completed discoveries.
+- Last visited worlds.
+- User profile data.
+
+Use backend storage when configured.
+
+Use local persistence for appropriate non-sensitive preferences and offline development.
+
+Never store passwords or authentication secrets in localStorage.
+
+Synchronize user data safely.
+
+Handle unauthenticated visitors appropriately.
+
+Provide useful loading, empty, success, and failure states.
+
+# 16. CONTENT MANAGEMENT AND ADMINISTRATION
+
+Design an administrative architecture.
+
+The platform should eventually allow authorized administrators to:
+
+- Create worlds.
+- Edit worlds.
+- Delete worlds.
+- Publish worlds.
+- Unpublish worlds.
+- Add cinematic chapters.
+- Add narrative events.
+- Upload assets.
+- Manage categories.
+- Manage metadata.
+- Review content.
+
+Create a protected administrative interface if the full functionality can be implemented reliably.
+
+Use proper role-based authorization.
+
+Do not rely on hiding admin buttons in the frontend as a security measure.
+
+All privileged operations must be verified server-side.
+
+If a backend is not configured, build the admin interface against a clearly defined development adapter and document how to activate the real backend.
+
+# 17. SECURITY — HIGHEST PRIORITY
+
+Security is non-negotiable.
+
+Implement security from the beginning.
+
+Frontend:
+
+- No exposed secrets.
+- No unsafe HTML injection.
+- Validate external links.
+- Avoid unnecessary third-party scripts.
+- Keep dependencies controlled.
+- Validate untrusted content.
+- Avoid unnecessary data collection.
+- Protect authentication flows.
+- Handle errors safely.
+
+Backend:
+
+- Server-side validation.
+- Secure authorization.
+- Role-based access control.
+- Secure database rules.
+- Rate limiting where applicable.
+- Input sanitization.
+- Secure file uploads.
+- File type and size validation.
+- Safe error responses.
+- Protection against unauthorized access.
+- Protection against privilege escalation.
+- Appropriate abuse prevention.
+
+Storage:
+
+- Private storage where necessary.
+- Controlled upload permissions.
+- File validation.
+- Secure download access.
+- Appropriate storage rules.
+
+Deployment:
+
+- HTTPS.
+- Secure environment variables.
+- Security headers.
+- Content Security Policy.
+- Dependency vulnerability checks.
+- Proper CORS configuration.
+- No exposed service credentials.
+
+Never commit .env files.
+
+Create .env.example with placeholder names only.
+
+Document security assumptions and configuration requirements.
+
+Do not weaken security to make a feature easier to implement.
+
+# 18. PERFORMANCE — EXTREMELY IMPORTANT
+
+The platform must remain lightweight despite its ambitious visuals.
+
+Do not build an unnecessarily enormous application.
+
+Optimize every important rendering and loading decision.
+
+Implement:
+
+- Code splitting.
+- Lazy loading.
+- Dynamic imports.
+- Progressive world loading.
+- Asset streaming where appropriate.
+- Geometry reuse.
+- Instancing.
+- Texture compression.
+- Efficient rendering.
+- Frustum culling.
+- LOD.
+- Adaptive pixel ratio.
+- Efficient shadows.
+- Limited draw calls.
+- Resource disposal.
+- Memory management.
+- Optimized physics.
+- Efficient audio loading.
+
+Do not load all cinematic worlds simultaneously.
+
+Load only the assets required for the current experience and appropriate nearby content.
+
+Implement adaptive quality settings.
+
+HIGH:
+For capable hardware.
+
+BALANCED:
+For ordinary devices.
+
+LOW:
+For weaker hardware.
+
+Automatically select a sensible default and allow manual adjustment.
+
+Use demand-based rendering for scenes that do not require continuous animation.
+
+Avoid unnecessary React state updates inside useFrame.
+
+Avoid unnecessary animation loops.
+
+Avoid memory leaks.
+
+Avoid loading enormous models and textures.
+
+Measure actual performance.
+
+Aim for smooth navigation and stable frame times.
+
+Target 60 FPS on capable desktop hardware and adapt gracefully to weaker devices.
+
+Never promise identical performance on every machine.
+
+# 19. RESPONSIVE DESIGN AND FALLBACKS
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Do not simply shrink desktop interfaces.
+
+Design appropriate touch controls and responsive layouts.
+
+Optimize mobile rendering.
+
+If WebGL is unavailable, provide a beautiful conventional experience.
+
+If a device cannot support a particular world, provide an alternative lightweight version.
+
+Visitors must always be able to access important content.
+
+# 20. ACCESSIBILITY
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Accessible labels.
+- Visible focus states.
+- Proper contrast.
+- Reduced-motion preferences.
+- Alternative navigation.
+- Accessible world descriptions.
+- Captions or transcripts for relevant audio.
+- Accessible forms.
+- Screen-reader-friendly interfaces.
+
+Never make the 3D experience the only way to access important information.
+
+# 21. SEO AND DISCOVERABILITY
+
+Implement:
+
+- Page titles.
+- Meta descriptions.
+- Open Graph.
+- Social sharing metadata.
+- Canonical URLs.
+- Sitemap.
+- robots.txt.
+- Structured metadata where appropriate.
+- Semantic content.
+- Search-engine-readable descriptions.
+
+Do not place all meaningful information inside WebGL.
+
+# 22. RECOMMENDED TECHNICAL STACK
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Three.js.
+- React Three Fiber.
+- Drei.
+- Rapier.
+- GSAP.
+
+Styling:
+
+- Pure CSS.
+- CSS variables.
+- Responsive layouts.
+- Minimal dependencies.
+
+Backend:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Cloud Functions where necessary.
+
+State:
+
+- Zustand only where shared state justifies it.
+
+Validation:
+
+- Zod.
+
+Testing:
+
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+Quality:
+
+- TypeScript strict mode.
+- ESLint.
+- Prettier.
+
+Use compatible, stable dependency versions.
+
+Do not add dependencies just because they are popular.
+
+Choose technologies based on the actual requirements.
+
+# 23. PURE, CLEAN, PROFESSIONAL CODE
+
+Write the application using clean, maintainable, well-structured code.
+
+This is extremely important.
+
+I want genuine engineering quality.
+
+Follow these principles:
+
+- Prefer TypeScript.
+- Use strict typing.
+- Avoid unnecessary any.
+- Avoid duplicated code.
+- Avoid enormous components.
+- Use reusable components.
+- Separate concerns.
+- Use clear names.
+- Keep functions focused.
+- Handle errors deliberately.
+- Clean up event listeners.
+- Dispose of Three.js resources appropriately.
+- Avoid unnecessary abstractions.
+- Avoid deeply nested logic.
+- Avoid unnecessary dependencies.
+- Avoid dead code.
+- Avoid fake functionality.
+- Avoid deprecated APIs.
+- Avoid suppressing TypeScript errors.
+- Avoid disabling lint rules to hide problems.
+
+Do not generate code simply to fill files.
+
+Every file must have a clear responsibility.
+
+Do not leave TODOs for essential functionality.
+
+Where a feature requires an external service, implement its integration properly and document the remaining configuration.
+
+# 24. PROJECT STRUCTURE
+
+Create a clean, reasonably compact structure.
+
+Use a structure similar to:
+
+src/
+  app/
+    App.tsx
+    providers/
+    router/
+    config/
+
+  components/
+    ui/
+    layout/
+    feedback/
+    navigation/
+
+  features/
+    discovery/
+    worlds/
+    exploration/
+    storytelling/
+    authentication/
+    profiles/
+    favorites/
+    administration/
+
+  engine/
+    core/
+    camera/
+    physics/
+    controls/
+    environment/
+    effects/
+    audio/
+    assets/
+
+  worlds/
+    lost-civilization/
+    last-city/
+    forbidden-forest/
+    beyond-earth/
+    haunted-estate/
+
+  backend/
+    auth/
+    database/
+    storage/
+    services/
+    adapters/
+
+  data/
+  hooks/
+  stores/
+  types/
+  utils/
+  styles/
+
+public/
+  assets/
+    models/
+    textures/
+    images/
+    audio/
+    fonts/
+
+functions/
+tests/
+
+Also include:
+
+- package.json
+- vite.config.ts
+- tsconfig.json
+- eslint.config.js
+- .gitignore
+- .env.example
+- README.md
+- LICENSE
+- deployment configuration files.
+
+Improve the structure when necessary, but do not create excessive files.
+
+# 25. LOCAL DEVELOPMENT AND VS CODE
+
+The application must be straightforward to run locally.
+
+I use Windows and Visual Studio Code.
+
+Prepare the project so that a developer can:
+
+1. Download or clone the GitHub repository.
+2. Open the project in VS Code.
+3. Install the required dependencies.
+4. Configure environment variables if needed.
+5. Run the development server.
+6. Open the local website.
+7. Start developing immediately.
+
+Use clear scripts.
+
+For example:
+
+npm install
+
+npm run dev
+
+npm run build
+
+npm run preview
+
+npm run lint
+
+npm run typecheck
+
+npm run test
+
+npm run test:e2e
+
+Ensure that all scripts actually exist and work.
+
+Do not include scripts that reference missing files.
+
+Do not assume that the user has Linux or Ubuntu.
+
+Provide Windows-compatible instructions.
+
+If backend services are optional, the application must still start and run in a clearly documented local development mode.
+
+# 26. GITHUB READINESS
+
+Prepare the complete project for GitHub.
+
+Include:
+
+- Proper .gitignore.
+- README.md.
+- LICENSE.
+- .env.example.
+- Clean source structure.
+- No committed secrets.
+- No unnecessary generated files.
+- No large unoptimized assets.
+- Proper dependency configuration.
+
+The repository should be professional enough to showcase publicly.
+
+Write a comprehensive README that includes:
+
+1. Project overview.
+2. Features.
+3. Screenshots section.
+4. Technologies.
+5. Architecture.
+6. File structure.
+7. Prerequisites.
+8. Windows setup.
+9. VS Code setup.
+10. Installation.
+11. Development commands.
+12. Environment variables.
+13. Firebase configuration.
+14. Database setup.
+15. Storage configuration.
+16. Authentication configuration.
+17. Asset management.
+18. Adding a new world.
+19. Adding a story.
+20. Adding interactive events.
+21. Testing.
+22. Production build.
+23. Vercel deployment.
+24. Netlify deployment.
+25. Security considerations.
+26. Performance optimization.
+27. Troubleshooting.
+28. License.
+
+Make the README genuinely useful.
+
+Do not write a superficial README with only a few paragraphs.
+
+# 27. VERCEL AND NETLIFY DEPLOYMENT
+
+The project must be designed for straightforward deployment to either platform.
+
+Prepare:
+
+- Correct build commands.
+- Correct output directory.
+- Environment variable instructions.
+- SPA fallback configuration where necessary.
+- Security headers.
+- Asset caching.
+- Production routing.
+- Correct public asset paths.
+- Production error handling.
+
+Verify that the project can build successfully.
+
+Ensure that the frontend can deploy independently if backend credentials have not yet been configured.
+
+When Firebase is configured, document the necessary domain authorization and production settings.
+
+Do not hardcode local development URLs.
+
+Do not require an unnecessary custom server just to serve the frontend.
+
+# 28. TESTING AND VERIFICATION
+
+Do not assume code is correct because it looks correct.
+
+Run actual checks.
+
+Verify:
+
+- Dependency installation.
+- TypeScript.
+- ESLint.
+- Production build.
+- Application initialization.
+- World discovery.
+- World loading.
+- Player movement.
+- Camera behavior.
+- Physics.
+- Interactions.
+- Narrative progression.
+- Audio settings.
+- Authentication flows.
+- Database adapters.
+- Storage adapters.
+- Responsive layouts.
+- Accessibility.
+- WebGL fallback.
+- Error handling.
+
+Test on different viewport sizes.
+
+Test production builds, not just development mode.
+
+Fix discovered errors.
+
+Do not claim that something works unless it has actually been tested.
+
+If the execution environment does not support a particular test, state that limitation accurately.
+
+# 29. IMPORTANT: API KEYS AND EXTERNAL SERVICES
+
+Before introducing a dependency on any external API or paid service, evaluate whether it is genuinely necessary.
+
+Prefer free, reliable, open-source, and self-contained solutions.
+
+If an API is required, explain:
+
+- Which API is needed.
+- Why it is necessary.
+- Whether it is free or paid.
+- Whether an account is required.
+- Whether an API key is required.
+- Where the key must be obtained.
+- Where it must be configured.
+- Whether it belongs on the frontend or backend.
+- What happens when the API is unavailable.
+
+ASK ME FOR THE REQUIRED CREDENTIALS WHEN NECESSARY.
+
+Do not invent API keys.
+
+Do not use fake API responses while claiming a real integration is working.
+
+Do not silently introduce paid dependencies.
+
+Build sensible adapters and mock development implementations where appropriate.
+
+Keep the application functional without optional integrations.
+
+# 30. COMPLETION REQUIREMENTS
+
+Do not consider this project complete merely because the homepage renders.
+
+The final application must have:
+
+- A complete discovery interface.
+- Multiple cinematic worlds.
+- Realistic environments.
+- Working exploration.
+- Functional controls.
+- Camera systems.
+- Physics where appropriate.
+- Interactive objects.
+- Narrative progression.
+- Cinematic sequences.
+- Environmental effects.
+- Audio controls.
+- Responsive interfaces.
+- Authentication readiness.
+- Backend architecture.
+- Database integration architecture.
+- Storage integration architecture.
+- User progression.
+- Favorites.
+- Administrative architecture.
+- Security controls.
+- Error handling.
+- Performance optimization.
+- Accessibility.
+- SEO.
+- Tests.
+- Complete documentation.
+- GitHub readiness.
+- Local development readiness.
+- Vercel deployment readiness.
+- Netlify deployment readiness.
+
+Every implemented feature must actually work.
+
+Clearly identify features that require external configuration.
+
+# 31. YOUR AUTONOMY AND DECISION-MAKING
+
+I want you to make the best professional decisions.
+
+Do not constantly ask me to choose between ordinary technical implementation options.
+
+Use your engineering judgment.
+
+Choose the most appropriate architecture, libraries, components, rendering techniques, and interaction patterns.
+
+However, there are two things you must not assume:
+
+1. Do not purchase or subscribe to paid services on my behalf.
+2. Do not assume API credentials or secrets that have not been supplied.
+
+If a genuinely necessary external service requires my intervention, ask me for the relevant information.
+
+Otherwise, proceed independently.
+
+# 32. THE FINAL EXPECTATION
+
+I want a complete, exceptional, original, technically impressive application.
+
+The experience should be something people genuinely enjoy exploring.
+
+The worlds should look as realistic as reasonably achievable.
+
+The storytelling should feel cinematic.
+
+The controls should feel natural.
+
+The interface should feel premium.
+
+The code should be clean.
+
+The architecture should be scalable.
+
+The application should be lightweight.
+
+The security should be carefully engineered.
+
+The backend should be properly prepared.
+
+The application should run locally in VS Code.
+
+The repository should be ready for GitHub.
+
+The production build should be ready for Vercel or Netlify.
+
+Do not sacrifice quality for speed.
+
+Do not sacrifice performance for unnecessary visual effects.
+
+Do not sacrifice security for convenience.
+
+Do not sacrifice maintainability for short-term implementation.
+
+Do not create an impressive screenshot that hides an incomplete application.
+
+BUILD THE ACTUAL PRODUCT.
+
+# 33. EXECUTION INSTRUCTION — ONE COMPLETE BUILD
+
+This is a single comprehensive development assignment.
+
+I do not want you to stop after presenting a proposal, design concept, architecture document, or roadmap.
+
+I want you to carry the implementation through as far as your available tools and environment permit.
+
+Think carefully before writing code.
+
+Inspect the available project files and environment first.
+
+If starting from an empty workspace, initialize the project correctly.
+
+Then implement the complete application in a logical order, testing as you go.
+
+Do not unnecessarily wait for approval between ordinary implementation stages.
+
+Make the best decisions independently.
+
+If you encounter an actual blocker, such as missing API credentials, unavailable external assets, or unsupported infrastructure, implement the best working alternative and clearly identify the remaining configuration.
+
+When you finish, provide:
+
+- A summary of what was actually built.
+- The complete file structure.
+- Installation instructions.
+- VS Code instructions.
+- Required environment variables.
+- Any API credentials still needed.
+- Test results.
+- Build results.
+- Known limitations.
+- GitHub publishing instructions.
+- Vercel deployment instructions.
+- Netlify deployment instructions.
+
+Do not claim perfect error-free execution without verification.
+
+Your objective is to deliver the most complete, polished, secure, performant, and maintainable version of this product that you can actually build.
+
+START BUILDING NOW.
+
+Do not merely describe what you would build. IMPLEMENT IT.

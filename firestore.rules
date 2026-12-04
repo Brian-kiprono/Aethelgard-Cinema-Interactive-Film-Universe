@@ -1,0 +1,297 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCompositeId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 256 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'chleij69@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'accountStatus', 'qualityTier', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'role', 'accountStatus',
+          'qualityTier', 'masterVolume', 'sfxVolume', 'musicVolume', 'muted',
+          'reducedMotion', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && isBoundedString(data.displayName, 1, 100)
+        && (!('email' in data) || isBoundedString(data.email, 3, 254))
+        && (!('photoURL' in data) || isBoundedString(data.photoURL, 0, 1024))
+        && data.role in ['explorer', 'admin']
+        && data.accountStatus in ['active', 'suspended']
+        && data.qualityTier in ['HIGH', 'BALANCED', 'LOW']
+        && (!('masterVolume' in data) || (data.masterVolume is number && data.masterVolume >= 0 && data.masterVolume <= 1))
+        && (!('sfxVolume' in data) || (data.sfxVolume is number && data.sfxVolume >= 0 && data.sfxVolume <= 1))
+        && (!('musicVolume' in data) || (data.musicVolume is number && data.musicVolume >= 0 && data.musicVolume <= 1))
+        && (!('muted' in data) || data.muted is bool)
+        && (!('reducedMotion' in data) || data.reducedMotion is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorldRecord(data) {
+      return data.keys().hasAll(['id', 'title', 'genre', 'description', 'published', 'featured', 'chapterCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'subtitle', 'genre', 'atmosphere', 'durationMinutes',
+          'difficulty', 'description', 'coverImage', 'published', 'featured',
+          'chapterCount', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 140)
+        && (!('subtitle' in data) || isBoundedString(data.subtitle, 0, 200))
+        && isBoundedString(data.genre, 1, 80)
+        && (!('atmosphere' in data) || isBoundedString(data.atmosphere, 0, 120))
+        && (!('durationMinutes' in data) || (data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 300))
+        && (!('difficulty' in data) || data.difficulty in ['Story', 'Guided', 'Deep Exploration'])
+        && isBoundedString(data.description, 1, 2000)
+        && (!('coverImage' in data) || isBoundedString(data.coverImage, 0, 1024))
+        && data.published is bool
+        && data.featured is bool
+        && data.chapterCount is number && data.chapterCount >= 1 && data.chapterCount <= 30
+        && (!('sortOrder' in data) || (data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorldProgress(data) {
+      return data.keys().hasAll([
+          'id', 'userId', 'worldId', 'currentChapter',
+          'completedEventIds', 'discoveredClueIds', 'unlockedZoneIds',
+          'explorationPercent', 'lastVisitedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'worldId', 'currentChapter',
+          'completedEventIds', 'discoveredClueIds', 'unlockedZoneIds',
+          'explorationPercent', 'lastVisitedAt', 'updatedAt'
+        ])
+        && isValidCompositeId(data.id)
+        && isValidId(data.userId)
+        && isValidId(data.worldId)
+        && data.currentChapter is number && data.currentChapter >= 1 && data.currentChapter <= 30
+        && isValidStringArray(data.completedEventIds, 50)
+        && isValidStringArray(data.discoveredClueIds, 50)
+        && isValidStringArray(data.unlockedZoneIds, 20)
+        && data.explorationPercent is number && data.explorationPercent >= 0 && data.explorationPercent <= 100
+        && data.lastVisitedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorldFavorite(data) {
+      return data.keys().hasAll(['id', 'userId', 'worldId', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'worldId', 'createdAt'])
+        && isValidCompositeId(data.id)
+        && isValidId(data.userId)
+        && isValidId(data.worldId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWorldAsset(data) {
+      return data.keys().hasAll(['id', 'worldId', 'title', 'assetType', 'storageLocation', 'createdAt'])
+        && data.keys().hasOnly(['id', 'worldId', 'title', 'assetType', 'storageLocation', 'optimizationPreset', 'sizeKb', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.worldId)
+        && isBoundedString(data.title, 1, 160)
+        && data.assetType in ['glb', 'texture', 'audio', 'cinematic']
+        && isBoundedString(data.storageLocation, 1, 512)
+        && (!('optimizationPreset' in data) || isBoundedString(data.optimizationPreset, 0, 120))
+        && (!('sizeKb' in data) || (data.sizeKb is number && data.sizeKb >= 0 && data.sizeKb <= 1048576))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && isValidId(data.uid)
+        && isBoundedString(data.email, 3, 254)
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Match Blocks ---
+
+    // Connection probe document for startup health check
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // User profiles (PII strictly restricted to owner or admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId) && incoming().role == 'explorer' && incoming().accountStatus == 'active') ||
+          isAdmin()
+        );
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().accountStatus == existing().accountStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'photoURL', 'qualityTier', 'masterVolume',
+              'sfxVolume', 'musicVolume', 'muted', 'reducedMotion', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Cinematic worlds catalog
+    match /worlds/{worldId} {
+      allow get: if isValidId(worldId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(worldId)
+        && isAdmin()
+        && isValidWorldRecord(incoming())
+        && incoming().id == worldId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(worldId)
+        && isAdmin()
+        && isValidWorldRecord(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'genre', 'atmosphere', 'durationMinutes',
+          'difficulty', 'description', 'coverImage', 'published', 'featured',
+          'chapterCount', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(worldId) && isAdmin();
+    }
+
+    // Exploration & narrative progression
+    match /progress/{progressId} {
+      allow get: if isValidCompositeId(progressId) && (isOwner(resource.data.userId) || isAdmin());
+      allow list: if isVerified() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidCompositeId(progressId)
+        && isVerified()
+        && isValidWorldProgress(incoming())
+        && incoming().id == progressId
+        && incoming().userId == request.auth.uid
+        && incoming().lastVisitedAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidCompositeId(progressId)
+        && isVerified()
+        && isValidWorldProgress(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().worldId == existing().worldId
+        && incoming().lastVisitedAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(existing().userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'currentChapter', 'completedEventIds', 'discoveredClueIds',
+              'unlockedZoneIds', 'explorationPercent', 'lastVisitedAt', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidCompositeId(progressId) && (isOwner(existing().userId) || isAdmin());
+    }
+
+    // Saved favorites
+    match /favorites/{favoriteId} {
+      allow get: if isValidCompositeId(favoriteId) && (isOwner(resource.data.userId) || isAdmin());
+      allow list: if isVerified() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidCompositeId(favoriteId)
+        && isVerified()
+        && isValidWorldFavorite(incoming())
+        && incoming().id == favoriteId
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidCompositeId(favoriteId) && (isOwner(existing().userId) || isAdmin());
+    }
+
+    // Asset optimization registry
+    match /assets/{assetId} {
+      allow get: if isValidId(assetId);
+      allow list: if true;
+      allow create: if isValidId(assetId)
+        && isAdmin()
+        && isValidWorldAsset(incoming())
+        && incoming().id == assetId
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(assetId)
+        && isAdmin()
+        && isValidWorldAsset(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'worldId', 'title', 'assetType', 'storageLocation', 'optimizationPreset', 'sizeKb'
+        ]);
+      allow delete: if isValidId(assetId) && isAdmin();
+    }
+
+    // Admin registry
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+        && isAdmin()
+        && isValidAdminRecord(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}

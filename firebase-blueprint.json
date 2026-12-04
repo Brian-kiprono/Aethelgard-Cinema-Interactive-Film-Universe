@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated explorer profile and personal rendering/audio preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "role": {
+          "type": "string",
+          "enum": ["explorer", "admin"]
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "qualityTier": {
+          "type": "string",
+          "enum": ["HIGH", "BALANCED", "LOW"]
+        },
+        "masterVolume": {
+          "type": "number"
+        },
+        "sfxVolume": {
+          "type": "number"
+        },
+        "musicVolume": {
+          "type": "number"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "accountStatus",
+        "qualityTier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorldRecord": {
+      "title": "WorldRecord",
+      "description": "Catalog record and configuration metadata for an explorable cinematic universe.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "atmosphere": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Story", "Guided", "Deep Exploration"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "chapterCount": {
+          "type": "number"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "genre",
+        "description",
+        "published",
+        "featured",
+        "chapterCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorldProgress": {
+      "title": "WorldProgress",
+      "description": "Per-user exploration and narrative progression state inside a cinematic world.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "worldId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currentChapter": {
+          "type": "number"
+        },
+        "completedEventIds": {
+          "type": "array"
+        },
+        "discoveredClueIds": {
+          "type": "array"
+        },
+        "unlockedZoneIds": {
+          "type": "array"
+        },
+        "explorationPercent": {
+          "type": "number"
+        },
+        "lastVisitedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "worldId",
+        "currentChapter",
+        "completedEventIds",
+        "discoveredClueIds",
+        "unlockedZoneIds",
+        "explorationPercent",
+        "lastVisitedAt",
+        "updatedAt"
+      ]
+    },
+    "WorldFavorite": {
+      "title": "WorldFavorite",
+      "description": "User-saved favorite cinematic world bookmark.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "worldId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "worldId", "createdAt"]
+    },
+    "WorldAsset": {
+      "title": "WorldAsset",
+      "description": "Optimization and storage metadata for 3D models, textures, and audio assets.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "worldId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "assetType": {
+          "type": "string",
+          "enum": ["glb", "texture", "audio", "cinematic"]
+        },
+        "storageLocation": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "optimizationPreset": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sizeKb": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "worldId",
+        "title",
+        "assetType",
+        "storageLocation",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and preferences; readable and writable only by the owning authenticated user or admins."
+    },
+    "/worlds/{worldId}": {
+      "schema": { "$ref": "#/entities/WorldRecord" },
+      "description": "Published cinematic worlds catalog; readable publicly when published, writable only by admins."
+    },
+    "/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/WorldProgress" },
+      "description": "User progression documents keyed by {userId}_{worldId}; owner-restricted reads, writes, and list queries."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/WorldFavorite" },
+      "description": "User favorite world bookmarks keyed by {userId}_{worldId}; owner-restricted."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/WorldAsset" },
+      "description": "World asset registry metadata; publicly readable for discovery, writable only by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrative role lookup table; readable and writable only by verified admins."
+    }
+  }
+}
